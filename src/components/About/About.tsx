@@ -28,18 +28,13 @@ export const About: React.FC = () => {
   const [letterClass, setLetterClass] = useState('text-animate');
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 1200);
 
-  // const str = `About Me`;
-  // const strArray = [...str];
-
   useEffect(() => {
-    console.log('isMobile:', isMobile);
-    // Check if the window width is less than or equal to 768px
     const handleResize = () => {
       setIsMobile(window.innerWidth <= 1200);
     };
-    // Add event listener to handle window resize
+
     window.addEventListener('resize', handleResize);
-    // Cleanup function to remove the event listener
+
     return () => {
       window.removeEventListener('resize', handleResize);
     };
@@ -50,8 +45,6 @@ export const About: React.FC = () => {
       setLetterClass('text-animate-hover');
     }, 2000);
 
-    // Cleanup function to clear the timeout
-    // This is important to avoid memory leaks and unexpected behavior
     return () => clearTimeout(timeoutId);
   }, []);
 
@@ -61,7 +54,7 @@ export const About: React.FC = () => {
         <div className="text-zone">
           <h1>
             <AnimatedLetters
-              letterClass={letterClass} // Provide a valid CSS class name
+              letterClass={letterClass}
               strArray={[...dictionary.aboutTitle]} // Use the correct key from the dictionary
               idx={10}
             />
