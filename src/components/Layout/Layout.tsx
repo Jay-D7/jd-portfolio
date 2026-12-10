@@ -1,4 +1,6 @@
+import { Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
+import Loader from 'react-loaders';
 
 import { Sidebar } from '../Sidebar/Sidebar';
 import './Layout.scss';
@@ -13,7 +15,9 @@ export const Layout: React.FC = () => {
           <span className="bottom-tag-html">&lt;body&gt;</span>
         </span>
 
-        <Outlet />
+        <Suspense fallback={<Loader type="cube-transition" active />}>
+          <Outlet />
+        </Suspense>
 
         <span className="tags bottom-tags">
           <span className="bottom-tag-html">&lt;/body&gt;</span>

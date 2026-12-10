@@ -1,11 +1,25 @@
+import { lazy } from 'react';
 import { Route, Routes } from 'react-router-dom';
 
 import './App.scss';
-import { About } from './components/About/About';
-import { Contact } from './components/Contact/Contact';
-import { Home } from './components/Home/Home';
 import { Layout } from './components/Layout/Layout';
-import { Portfolio } from './components/Portfolio/Portfolio';
+
+const About = lazy(() =>
+  import('./components/About/About').then(({ About }) => ({ default: About }))
+);
+const Contact = lazy(() =>
+  import('./components/Contact/Contact').then(({ Contact }) => ({
+    default: Contact,
+  }))
+);
+const Home = lazy(() =>
+  import('./components/Home/Home').then(({ Home }) => ({ default: Home }))
+);
+const Portfolio = lazy(() =>
+  import('./components/Portfolio/Portfolio').then(({ Portfolio }) => ({
+    default: Portfolio,
+  }))
+);
 
 export function App() {
   return (
