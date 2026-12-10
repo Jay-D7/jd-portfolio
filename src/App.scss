@@ -42,5 +42,7 @@ textarea {
 @media screen and (width <= 1200px) {
   .app {
     flex-direction: column;
+    height: auto;
+    min-height: 100vh;
   }
 }

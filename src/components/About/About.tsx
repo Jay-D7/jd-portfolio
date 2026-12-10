@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Loader from 'react-loaders';
 
 import {
@@ -27,6 +27,7 @@ const cubeFaces = [
 export const About: React.FC = () => {
   const [letterClass, setLetterClass] = useState('text-animate');
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 1200);
+  const mainRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const handleResize = () => {
@@ -41,6 +42,10 @@ export const About: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    mainRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
     const timeoutId = setTimeout(() => {
       setLetterClass('text-animate-hover');
     }, 2000);
@@ -50,9 +55,21 @@ export const About: React.FC = () => {
 
   return (
     <>
-      <div className="container about-page">
+      <main
+        ref={mainRef}
+        className="container about-page"
+        tabIndex={-1}
+        aria-labelledby="about-heading"
+      >
+        <div className="star-field" aria-hidden="true">
+          <div className="stars"></div>
+          <div className="stars2"></div>
+          <div className="stars3"></div>
+          <div className="comet"></div>
+        </div>
+
         <div className="text-zone">
-          <h1>
+          <h1 id="about-heading">
             <AnimatedLetters
               letterClass={letterClass}
               strArray={[...dictionary.aboutTitle]} // Use the correct key from the dictionary
@@ -63,19 +80,21 @@ export const About: React.FC = () => {
           <p>{dictionary.aboutDescription}</p>
           <p>{dictionary.aboutDescription2}</p>
           <p>{dictionary.aboutDescription3}</p>
+          <p>{dictionary.aboutOutsideWork}</p>
+          <div className="tools-section">
+            <h2>{dictionary.toolsTitle}</h2>
+            <ul>
+              {dictionary.tools.map(({ category, items }) => (
+                <li key={category}>
+                  <strong>{category}:</strong> {items.join(', ')}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <div className="main-container">
           <div className="stage-cube-cont">
-            <div className="sub-container">
-              <div className="sky">
-                <div className="stars"></div>
-                <div className="stars2"></div>
-                <div className="stars3"></div>
-                <div className="comet"></div>
-              </div>
-            </div>
-
             <div className={isMobile ? 'cube-spinner-mobile' : 'cube-spinner'}>
               {cubeFaces.map((face, index) => (
                 <div key={index} className={face.className}>
@@ -85,7 +104,7 @@ export const About: React.FC = () => {
             </div>
           </div>
         </div>
-      </div>
+      </main>
 
       <Loader type="cube-transition" active />
     </>

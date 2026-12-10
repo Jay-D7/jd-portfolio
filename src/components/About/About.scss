@@ -14,6 +14,142 @@ $num-star-two-stars: 700;
 $num-star-three-stars: 200;
 $num-comet: 10;
 
+.container.about-page {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  overflow: hidden auto;
+  align-items: flex-start;
+
+  &:focus {
+    outline: none;
+  }
+
+  .text-zone {
+    position: relative;
+    z-index: 2;
+    width: 60%;
+    max-width: 760px;
+    justify-content: flex-start;
+    margin-top: clamp(24px, 4vh, 48px);
+    margin-bottom: 24px;
+
+    p:nth-of-type(n) {
+      font-size: clamp(1.6rem, 1.5rem + 0.2vw, 1.8rem);
+      line-height: 1.5;
+    }
+
+  }
+
+  @media screen and (width <= 1200px) {
+    flex-direction: column;
+    overflow: visible;
+    align-items: center;
+
+    .text-zone {
+      position: initial;
+      transform: none;
+      display: flex;
+      align-items: flex-start;
+      width: min(100%, 760px);
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 30px 24px 16px;
+      box-sizing: border-box;
+
+      h1 {
+        font-size: clamp(3.2rem, 8vw, 5.3rem);
+      }
+
+      > p {
+        max-width: 100%;
+      }
+    }
+
+    .main-container {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+  }
+}
+
+@media screen and (width > 1200px) {
+  .container.about-page .text-zone > p {
+    max-width: 90%;
+  }
+
+  .page:has(.about-page) {
+    overflow: hidden;
+  }
+}
+
+.tools-section {
+  width: 90%;
+  margin-top: 8px;
+  color: variables.$primary-color;
+
+  h2 {
+    margin: 0 0 8px;
+    font-family: sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: variables.$primary-color;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  li {
+    margin-bottom: 4px;
+    font-family: sans-serif;
+    font-size: clamp(1.6rem, 1.5rem + 0.2vw, 1.8rem);
+    line-height: 1.5;
+    font-weight: 300;
+    color: variables.$primary-color;
+
+    &:nth-child(1) {
+      animation-delay: 1.5s;
+    }
+
+    &:nth-child(2) {
+      animation-delay: 1.6s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 1.7s;
+    }
+
+    &:nth-child(4) {
+      animation-delay: 1.8s;
+    }
+
+    &:nth-child(5) {
+      animation-delay: 1.9s;
+    }
+  }
+
+  strong {
+    font-weight: 600;
+  }
+}
+
+@media screen and (width <= 1200px) {
+  .tools-section {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container.about-page .text-zone p,
+  .container.about-page .text-zone .tools-section li {
+    animation: none;
+  }
+}
+
 .cube-spinner-mobile {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -74,6 +210,7 @@ $num-comet: 10;
   position: absolute;
   right: 0;
   overflow: hidden;
+  z-index: 1;
 
   .cube-spinner {
     animation-name: spin-cube;
@@ -134,6 +271,17 @@ $num-comet: 10;
     top: 50%;
     left: 50%;
   }
+}
+
+.star-field {
+  position: sticky;
+  top: 0;
+  flex: 0 0 0;
+  width: 0;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
 
   @function create-stars($n) {
     $stars: ();
@@ -174,6 +322,9 @@ $num-comet: 10;
   }
 
   @mixin star-template($numStars, $starSize, $scrollSpeed) {
+    position: absolute;
+    top: 0;
+    left: 0;
     z-index: 10;
     width: $starSize;
     height: $starSize;
@@ -237,10 +388,14 @@ $num-comet: 10;
 }
 
 @media screen and (width <= 1201px) {
+  .star-field {
+    height: 100vh;
+  }
+
   .stage-cube-cont {
     position: initial;
     width: variables.$basic-width;
-    height: 0%;
+    height: auto;
     overflow: visible;
     padding-top: 0;
   }
