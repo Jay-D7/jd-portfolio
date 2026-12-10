@@ -46,7 +46,7 @@ export const Home: React.FC = () => {
             <AnimatedLetters
               letterClass={letterClass}
               strArray={[...dictionary.welcomePart3]}
-              idx={22}
+              idx={21}
             />
           </h1>
           <h2>{dictionary.subtitle}</h2>
