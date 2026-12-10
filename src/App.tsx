@@ -1,6 +1,8 @@
 import { lazy } from 'react';
 import { Route, Routes } from 'react-router-dom';
 
+import 'loaders.css/loaders.min.css';
+
 import './App.scss';
 import { Layout } from './components/Layout/Layout';
 
