@@ -57,7 +57,7 @@ export const Home: React.FC = () => {
         <div></div>
         <Logo />
       </div>
-      <Loader type="cube-transition" active />
+      <Loader type="ball-pulse" active />
     </>
   );
 };

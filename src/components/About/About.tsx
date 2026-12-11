@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Loader from 'react-loaders';
 
 import {
@@ -27,7 +27,6 @@ const cubeFaces = [
 export const About: React.FC = () => {
   const [letterClass, setLetterClass] = useState('text-animate');
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 1200);
-  const mainRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const handleResize = () => {
@@ -42,10 +41,6 @@ export const About: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    mainRef.current?.focus();
-  }, []);
-
-  useEffect(() => {
     const timeoutId = setTimeout(() => {
       setLetterClass('text-animate-hover');
     }, 2000);
@@ -56,9 +51,7 @@ export const About: React.FC = () => {
   return (
     <>
       <main
-        ref={mainRef}
         className="container about-page"
-        tabIndex={-1}
         aria-labelledby="about-heading"
       >
         <div className="star-field" aria-hidden="true">
@@ -105,8 +98,7 @@ export const About: React.FC = () => {
           </div>
         </div>
       </main>
-
-      <Loader type="cube-transition" active />
+      <Loader type="ball-pulse" active />
     </>
   );
 };

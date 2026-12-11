@@ -7,8 +7,8 @@
   margin: 0 auto;
   z-index: 1;
   transform-style: preserve-3d;
-  animation: fadeIn 1s forwards;
-  animation-delay: 1s;
+  animation: fadeIn 0.8s forwards;
+  animation-delay: 0.4s;
 }
 
 .page {
@@ -187,30 +187,61 @@
     height: auto;
     min-height: auto;
 
+    &.about-page,
     &.contact-page,
     &.portfolio-page {
       flex-direction: column;
       overflow: initial;
+      align-items: center;
+      width: 100%;
 
       .text-zone {
         position: initial;
         transform: none;
-        width: auto;
+        width: min(100%, 760px);
+        max-width: 760px;
         display: block;
-        padding: 20px;
+        margin: 0 auto;
+        padding: 30px 24px 16px;
         box-sizing: border-box;
+
+        h1 {
+          position: relative;
+          left: 0;
+          width: 100%;
+          margin: 0 auto 30px;
+          font-size: clamp(3.2rem, 8vw, 5.3rem);
+          text-align: center;
+
+          &::before,
+          &::after {
+            left: 50%;
+            transform: translateX(-50%);
+          }
+
+          &::after {
+            margin-left: 0;
+          }
+        }
+      }
+    }
+
+    &.contact-page .text-zone {
+      display: flex;
+      align-items: center;
+
+      > p {
+        max-width: 100%;
+        text-align: center;
       }
     }
 
     &.portfolio-page {
-      width: variables.$basic-width;
       padding: 20px;
       box-sizing: border-box;
 
       h1.page-title {
-        font-size: clamp(24px, 5vw, 40px);
-        margin-left: 20px;
-        margin-top: 20px;
+        margin: 0 auto 30px;
       }
 
       .image-box {

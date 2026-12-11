@@ -1,11 +1,17 @@
-import { Suspense } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Suspense, useLayoutEffect } from 'react';
 import Loader from 'react-loaders';
+import { Outlet, useLocation } from 'react-router-dom';
 
 import { Sidebar } from '../Sidebar/Sidebar';
 import './Layout.scss';
 
 export const Layout: React.FC = () => {
+  const { pathname } = useLocation();
+
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
     <div className="app">
       <Sidebar />
@@ -15,7 +21,13 @@ export const Layout: React.FC = () => {
           <span className="bottom-tag-html">&lt;body&gt;</span>
         </span>
 
-        <Suspense fallback={<Loader type="cube-transition" active />}>
+        <Suspense
+          fallback={
+            <div role="status" aria-label="Loading page">
+              <Loader type="ball-pulse" active />
+            </div>
+          }
+        >
           <Outlet />
         </Suspense>
 

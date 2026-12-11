@@ -110,7 +110,7 @@ export const Contact = () => {
           </MapContainer>
         </div>
       </div>
-      <Loader type="cube-transition" active />
+      <Loader type="ball-pulse" active />
     </>
   );
 };
