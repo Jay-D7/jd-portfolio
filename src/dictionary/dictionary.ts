@@ -79,8 +79,7 @@ export const dictionary = {
   contactTitle: 'Contact me',
   contactDescription: `I am interested in freelance opportunities - especially on ambitious or large projects. However, if you have any other requests or questions, don't hesitate to contact me using below form either.`,
 
-  infoMap: `Jakub Drągowski,<br />
-  Poland,<br />
-  Warsaw, 01-808<br />
+  infoMap: `Jakub Drągowski<br />
+  Warsaw, Poland<br />
   <span>kuba.dragowski@gmail.com</span>`,
 };
