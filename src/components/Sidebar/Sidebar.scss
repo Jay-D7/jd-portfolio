@@ -25,41 +25,57 @@
   }
 
   nav {
-    width: variables.$basic-width;
+    width: 100%;
     display: block;
     text-align: center;
+  }
+
+  .nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
   }
 
   nav a {
-    font-size: 22px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(100% - 28px);
+    height: 50px;
+    margin: 0 auto;
+    padding: 0 14px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    font-size: 20px;
     color: variables.$primary-color;
-    display: block;
-    line-height: 51px;
-    height: 51px;
     position: relative;
     text-decoration: none;
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease,
+      color 0.25s ease,
+      transform 0.25s ease;
   }
 
-  nav a svg {
-    transition: all 0.6s ease-out;
-  }
-
-  nav a i {
-    transition: all 0.3s ease-out;
-  }
-
-  nav a::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    display: block;
-    width: variables.$basic-width;
-    font-size: 14px;
+  .nav-label {
+    max-width: 0;
+    margin-left: 0;
+    overflow: hidden;
+    color: variables.$hover-color;
+    font-size: 11px;
     font-weight: 700;
-    text-align: center;
-    letter-spacing: 2px;
     opacity: 0;
-    transition: all 0.6s ease-out;
+    text-align: left;
+    text-overflow: clip;
+    white-space: nowrap;
+    letter-spacing: 1.2px;
+    transition:
+      max-width 0.3s ease,
+      margin-left 0.3s ease,
+      opacity 0.2s ease;
   }
 
   ul {
@@ -81,37 +97,27 @@
     color: variables.$primary-color;
   }
 
-  nav a:first-child::after {
-    content: 'HOME';
-  }
-
-  nav a.about-link::after {
-    content: 'ABOUT';
-  }
-
-  nav a.contact-link::after {
-    content: 'CONTACT';
-  }
-
-  nav a.portfolio-link::after {
-    content: 'PORTFOLIO';
-  }
-
   nav a.active,
-  nav a:hover {
-    color: variables.$hover-color;
+  nav a:hover,
+  nav a:focus-visible {
     background-color: variables.$background-color-light;
+    border-color: rgb(204 155 87 / 22%);
+    color: variables.$hover-color;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 16%);
+    transform: translateX(2px);
   }
 
-  nav a.active svg,
-  nav a:hover svg {
-    opacity: 0;
-    transition: all 0.3s ease-out;
-  }
-
-  nav a.active::after,
-  nav a:hover::after {
+  nav a.active .nav-label,
+  nav a:hover .nav-label,
+  nav a:focus-visible .nav-label {
+    max-width: 100px;
+    margin-left: 10px;
     opacity: 1;
+  }
+
+  nav a:focus-visible {
+    outline: 2px solid variables.$hover-color;
+    outline-offset: 3px;
   }
 
   ul li a:hover {
@@ -164,6 +170,11 @@
         opacity 0.3s ease,
         visibility 0.3s ease;
 
+      .nav-links {
+        width: min(280px, calc(100% - 40px));
+        gap: 12px;
+      }
+
       &.mobile-show {
         opacity: 1;
         visibility: visible;
@@ -172,20 +183,16 @@
       }
 
       a {
-        display: flex;
-        justify-content: left;
-        align-items: center;
+        width: 100%;
+        height: 58px;
+        padding: 0 20px;
+        justify-content: flex-start;
       }
 
-      a::after {
+      a .nav-label {
+        max-width: 120px;
+        margin-left: 14px;
         opacity: 1;
-        position: initial;
-        width: auto;
-        margin-left: 10px;
-      }
-
-      a svg {
-        opacity: 1 !important;
       }
     }
 
@@ -206,5 +213,13 @@
       transform: rotate(90deg);
       color: variables.$hover-color;
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-bar nav a,
+  .nav-bar .nav-label,
+  .nav-bar ul li a {
+    transition: none;
   }
 }

@@ -30,7 +30,10 @@ export const Sidebar = () => {
         />
       </Link>
       {/* Nav */}
-      <nav className={showNav ? 'mobile-show' : ''}>
+      <nav
+        aria-label="Main navigation"
+        className={showNav ? 'mobile-show' : ''}
+      >
         <div className="nav-links">
           {navLinks.map(({ to, icon, label, className }) => (
             <NavLink
@@ -40,7 +43,8 @@ export const Sidebar = () => {
               to={to}
               onClick={() => setShowNav(false)}
             >
-              <FontAwesomeIcon icon={icon} aria-label={label} />
+              <FontAwesomeIcon icon={icon} aria-hidden="true" />
+              <span className="nav-label">{label}</span>
             </NavLink>
           ))}
         </div>
