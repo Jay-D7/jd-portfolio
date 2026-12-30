@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 
 import { faBars, faClose } from '@fortawesome/free-solid-svg-icons';
@@ -12,6 +12,12 @@ import './Sidebar.scss';
 
 export const Sidebar = () => {
   const [showNav, setShowNav] = useState(false);
+
+  useEffect(() => {
+    document.body.classList.toggle('scroll-lock', showNav);
+
+    return () => document.body.classList.remove('scroll-lock');
+  }, [showNav]);
 
   const getNavLinkClass = (isActive: boolean, baseClass: string) => {
     return `${isActive ? 'active ' : ''}${baseClass}`;
