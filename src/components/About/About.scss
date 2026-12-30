@@ -1,18 +1,6 @@
 @use 'sass:math';
-@use 'sass:meta';
 @use 'sass:list';
 @use '../../styles/variables';
-
-$star-field-width: 2560;
-$star-field-height: 2560;
-$star-start-offset: 600px;
-$star-one-scroll-duration: 100s;
-$star-two-scroll-duration: 125s;
-$star-three-scroll-duration: 175s;
-$num-star-one-stars: 1700;
-$num-star-two-stars: 700;
-$num-star-three-stars: 200;
-$num-comet: 10;
 
 .container.about-page {
   position: relative;
@@ -276,10 +264,11 @@ $num-comet: 10;
 .star-field {
   position: sticky;
   top: 0;
-  flex: 0 0 0;
-  width: 0;
+  flex: 0 0 100%;
+  width: 100%;
   height: 100%;
-  overflow: visible;
+  margin-right: -100%;
+  overflow: hidden;
   pointer-events: none;
   z-index: 0;
 
@@ -287,8 +276,8 @@ $num-comet: 10;
     $stars: ();
 
     @for $i from 1 through $n {
-      $x: math.random($star-field-width);
-      $y: math.random($star-field-height);
+      $x: math.random(variables.$star-field-width);
+      $y: math.random(variables.$star-field-height);
       $stars: list.append($stars, #{$x}px #{$y}px #fff, comma);
     }
 
@@ -301,27 +290,36 @@ $num-comet: 10;
     }
 
     to {
-      transform: translateY(-#{variables.$star-field-height}px)
-        translateX(-#{variables.$star-field-width}px);
+      transform: translateY(-#{variables.$star-field-height}px);
     }
   }
 
   @keyframes anim-shooting-star {
-    from {
-      transform: translateY(0) translateX(0) rotate(-45deg);
-      opacity: 1;
-      height: 5px;
+    0%,
+    70% {
+      transform: translate3d(0, 0, 0) rotate(-45deg);
+      opacity: 0;
     }
 
-    to {
-      transform: translateY(-#{variables.$star-field-height}px)
-        translateX(-#{variables.$star-field-width}px) rotate(-45deg);
+    72% {
       opacity: 1;
-      height: 800px;
+    }
+
+    82% {
+      transform: translate3d(-320px, -320px, 0) rotate(-45deg);
+      opacity: 1;
+    }
+
+    84%,
+    100% {
+      transform: translate3d(-320px, -320px, 0) rotate(-45deg);
+      opacity: 0;
     }
   }
 
   @mixin star-template($numStars, $starSize, $scrollSpeed) {
+    $star-shadows: create-stars($numStars);
+
     position: absolute;
     top: 0;
     left: 0;
@@ -330,36 +328,35 @@ $num-comet: 10;
     height: $starSize;
     border-radius: 50%;
     background: transparent;
-    box-shadow: create-stars($numStars);
+    box-shadow: $star-shadows;
     animation: anim-star $scrollSpeed linear infinite;
 
     &::after {
       content: ' ';
-      top: -$star-start-offset;
+      top: variables.$star-field-height * 1px;
       width: $starSize;
       height: $starSize;
       border-radius: 50%;
       position: absolute;
       background: transparent;
-      box-shadow: create-stars($numStars);
+      box-shadow: $star-shadows;
     }
   }
 
-  @mixin shooting-star-template($numStars, $starSize, $speed) {
+  @mixin shooting-star-template($starSize) {
     z-index: 10;
     width: $starSize;
-    height: $starSize + 80px;
+    height: 80px;
     border-top-left-radius: 50%;
     border-top-right-radius: 50%;
     position: absolute;
-    bottom: 0;
-    right: 0;
     background: linear-gradient(
       to top,
       rgb(255 255 255 / 0%),
-      rgb(255 255 255 / 10%)
+      rgb(255 255 255 / 80%)
     );
-    animation: anim-shooting-star $speed linear infinite;
+    box-shadow: 0 0 8px rgb(255 255 255 / 40%);
+    animation: anim-shooting-star 16s linear infinite;
   }
 
   .stars {
@@ -371,19 +368,23 @@ $num-comet: 10;
   }
 
   .stars2 {
-    @include star-template($num-star-one-stars, 2px, $star-two-scroll-duration);
+    @include star-template(
+      variables.$num-star-two-stars,
+      2px,
+      variables.$star-two-scroll-duration
+    );
   }
 
   .stars3 {
     @include star-template(
-      $num-star-three-stars,
+      variables.$num-star-three-stars,
       3px,
-      $star-three-scroll-duration
+      variables.$star-three-scroll-duration
     );
   }
 
   .comet {
-    @include shooting-star-template($num-comet, 5px, 10s);
+    @include shooting-star-template(2px);
   }
 }
 
@@ -394,7 +395,7 @@ $num-comet: 10;
     flex: none;
     width: 100%;
     height: 100%;
-    overflow: hidden;
+    margin-right: 0;
   }
 
   .stage-cube-cont {

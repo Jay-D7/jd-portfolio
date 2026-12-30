@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Loader from 'react-loaders';
 
 import {
@@ -27,6 +27,20 @@ const cubeFaces = [
 export const About: React.FC = () => {
   const [letterClass, setLetterClass] = useState('text-animate');
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 1200);
+  const comets = useMemo(
+    () =>
+      Array.from({ length: 3 }, () => {
+        const animationDuration = 12 + Math.random() * 8;
+
+        return {
+          left: `${20 + Math.random() * 80}%`,
+          top: `${20 + Math.random() * 80}%`,
+          animationDelay: `${-Math.random() * animationDuration}s`,
+          animationDuration: `${animationDuration}s`,
+        };
+      }),
+    []
+  );
 
   useEffect(() => {
     const handleResize = () => {
@@ -58,7 +72,9 @@ export const About: React.FC = () => {
           <div className="stars"></div>
           <div className="stars2"></div>
           <div className="stars3"></div>
-          <div className="comet"></div>
+          {comets.map((comet, index) => (
+            <div key={index} className="comet" style={comet} />
+          ))}
         </div>
 
         <div className="text-zone">
